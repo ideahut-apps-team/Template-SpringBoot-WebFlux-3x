@@ -35,7 +35,7 @@
         <version.apache-httpmime>4.5.14</version.apache-httpmime>
 		<version.apache-poi>5.5.0</version.apache-poi>
         <version.commons-io>2.21.0</version.commons-io>
-        <version.fory>1.7.3</version.fory>
+        <version.fory>1.7.8</version.fory>
         <version.hessian>4.0.66</version.hessian>
         <version.ideahut>26.12.12</version.ideahut>
         <version.jakarta.mail>2.0.2</version.jakarta.mail>
