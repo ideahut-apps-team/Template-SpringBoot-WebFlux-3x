@@ -18,6 +18,7 @@ import net.ideahut.springboot.audit.AuditHandler;
 import net.ideahut.springboot.audit.AuditRequest;
 import net.ideahut.springboot.helper.ErrorHelper;
 import net.ideahut.springboot.helper.ObjectHelper;
+import net.ideahut.springboot.helper.ReflectHelper;
 import net.ideahut.springboot.helper.StringHelper;
 import net.ideahut.springboot.helper.WebFluxHelper;
 import net.ideahut.springboot.object.Page;
@@ -53,9 +54,9 @@ class AuditController {
 			AuditRequest auditRequest = auditHandler.getRequest(bytes);
 			String entity = ObjectHelper.useOrDefault(auditRequest.getEntity(), "").trim();
 			if (!StringHelper.isEmpty(entity) && auditRequest.getClassOfEntity() == null) {
-				Class<?> classOfEntity = ObjectHelper.safeClassOf(entity);
+				Class<?> classOfEntity = ReflectHelper.safeClassOf(entity);
 				if (classOfEntity == null) {
-					classOfEntity = ObjectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + entity);
+					classOfEntity = ReflectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + entity);
 				}
 				ErrorHelper.throwNull(classOfEntity, () -> "Entity not found: " + entity);
 				auditRequest.setClassOfEntity(classOfEntity);

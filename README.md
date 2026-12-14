@@ -111,6 +111,7 @@
     ```shell
     $JAVA_HOME/bin/java \
     -Dspring.aot.enabled=true \
+    -Dideahut.invoker.type.default=REFLECT \
     -agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \
     -jar target/Template-SpringBoot-WebFlux-3x-1.0.0.jar
     ```

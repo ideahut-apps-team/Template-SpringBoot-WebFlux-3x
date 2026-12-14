@@ -147,7 +147,7 @@ class ReportController implements InitializingBean {
 	
 	private void export(ReportType type, OutputStream outputStream) {
 		// agar report tidak disimpan di memory
-		JRSwapFile swapFile = new JRSwapFile(System.getProperty("java.io.tmpdir"), 4096, 100);
+		JRSwapFile swapFile = new JRSwapFile(StringHelper.systemProperty(String.class, "java.io.tmpdir"), 4096, 100);
 		JRSwapFileVirtualizer virtualizer = new JRSwapFileVirtualizer(0, swapFile, true);
 		try (BufferedOutputStream bufferedOut = new BufferedOutputStream(outputStream, 8192)) {
 			JasperReport report = (JasperReport) JRLoader.loadObject(new ByteArrayInputStream(template));

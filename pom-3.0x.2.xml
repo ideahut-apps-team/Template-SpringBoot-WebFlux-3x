@@ -23,24 +23,27 @@
 		<image-name>Template-SpringBoot-WebFlux-3x</image-name>
 		<main-class>net.ideahut.springboot.template.Application</main-class>
 		
-		<maven.test.skip>true</maven.test.skip>
+		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<maven.compiler.target>17</maven.compiler.target>
-        <maven.compiler.source>17</maven.compiler.source>
-        <java.version>17</java.version>
+		<maven.compiler.target>${java.version}</maven.compiler.target>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+        <maven.test.skip>true</maven.test.skip>
         
         <version.agroal>2.3</version.agroal>
+        <version.apache-httpmime>4.5.14</version.apache-httpmime>
 		<version.apache-poi>5.5.0</version.apache-poi>
         <version.commons-io>2.21.0</version.commons-io>
         <version.fory>1.7.3</version.fory>
         <version.hessian>4.0.66</version.hessian>
-        <version.ideahut>26.09.16</version.ideahut>
+        <version.ideahut>26.12.12</version.ideahut>
         <version.jakarta.mail>2.0.2</version.jakarta.mail>
         <version.jasperreports>6.21.5</version.jasperreports>
         <version.jbcrypt>0.4</version.jbcrypt>
         <version.jjwt>0.13.0</version.jjwt>
 		<version.kryo>5.6.2</version.kryo>
+		<version.okhttp3>4.12.0</version.okhttp3>
 		<version.reflections>0.10.2</version.reflections>
 	</properties>
 
@@ -412,10 +415,14 @@
 				    <buildArgs>
 						<buildArg>-Ob</buildArg>
 						<buildArg>-march=compatibility</buildArg>
-						<buildArg>-J-Xmx11g</buildArg>
+						<buildArg>-J-XX:-UseParallelGC</buildArg>
+    					<buildArg>-J-XX:+UseG1GC</buildArg>
+						<buildArg>-J-Xmx9g</buildArg>
 						<buildArg>-R:MaxHeapSize=1024m</buildArg>
+						<buildArg>--parallelism=4</buildArg> <!-- sesuaikan dengan jumlah processor yang tersedia, disarankan tidak dipakai semua !-->
 						<buildArg>--verbose</buildArg>
           				<buildArg>-H:+ReportExceptionStackTraces</buildArg>
+          				<buildArg>-H:+SharedArenaSupport</buildArg>
        				</buildArgs>
        				<mainClass>${main-class}</mainClass>
 				</configuration>

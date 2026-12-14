@@ -19,6 +19,7 @@ import net.ideahut.springboot.entity.EntityTrxManager;
 import net.ideahut.springboot.entity.TrxManagerInfo;
 import net.ideahut.springboot.helper.ErrorHelper;
 import net.ideahut.springboot.helper.ObjectHelper;
+import net.ideahut.springboot.helper.ReflectHelper;
 import net.ideahut.springboot.helper.StringHelper;
 import net.ideahut.springboot.mapper.DataMapper;
 import net.ideahut.springboot.template.Application;
@@ -97,7 +98,7 @@ class CrudConfig {
 		} else {
 			// CrudResource berdasarkan nama class yang didefinisikan di CrudRequest (DEVELOPMENT)
 			return (manager, name) -> {
-				Class<?> clazz = ObjectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + name);
+				Class<?> clazz = ReflectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + name);
 				ErrorHelper.throwNull(clazz, () -> StringHelper.format("Entity class not found, name: {}", name));
 				TrxManagerInfo trxManagerInfo = TrxManagerInfo.getTrxManagerInfo(entityTrxManager, manager);
 				ErrorHelper.throwNull(trxManagerInfo, () -> StringHelper.format("TrxManagerInfo not found, manager: {}", manager));
