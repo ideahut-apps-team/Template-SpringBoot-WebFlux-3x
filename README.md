@@ -89,9 +89,9 @@
     * [Mandrel](https://github.com/graalvm/mandrel/releases)
 * Setup environment variable, seperti berikut:
     ```shell
-    export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/aarch64/bellsoft-liberica-vm-full-openjdk25-25.0.4.1/Contents/Home
+	export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/aarch64/bellsoft-liberica-vm-full-openjdk25-25.0.5.1/Contents/Home
     export JAVA_HOME=$GRAALVM_HOME
-    export MAVEN_HOME=/opt/macdev/maven/3.9.16
+    export MAVEN_HOME=/opt/macdev/maven/3.10.3
     export PATH=$PATH:$GRAALVM_HOME/bin:$MAVEN_HOME/bin
     ```
 * Masuk ke directory project.
@@ -100,19 +100,19 @@
     ```
 * Compile [AOT](https://docs.spring.io/spring-boot/reference/packaging/native-image/introducing-graalvm-native-images.html)
     ```shell
-    mvn \
-    -Dspring.aot.enabled=true \
-    -Dmaven.compiler.target=25 \
-    -Dmaven.compiler.source=25 \
-    -Djava.version=25 \
-    clean compile spring-boot:process-aot package
+	mvn \
+	-Djava.version=25 \
+	-Dmaven.compiler.target=25 \
+	-Dmaven.compiler.source=25 \
+	-Dspring.aot.enabled=true \
+	clean compile spring-boot:process-aot package
     ```
 * Mengumpulkan metadata untuk __Native Image__.
     ```shell
     $JAVA_HOME/bin/java \
-    -Dspring.aot.enabled=true \
-    -Dideahut.invoker.type.default=REFLECT \
-    -agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \
+	-Dspring.aot.enabled=true \
+	-Dideahut.invoker.type.default=REFLECT \
+	-agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \  
     -jar target/Template-SpringBoot-WebFlux-3x-1.0.0.jar
     ```
 * Menggabungkan _serialization_ ke metadata.
@@ -123,12 +123,12 @@
     ```
 * Membuat __Native Image__.
     ```shell
-    mvn \
-    -Dspring.aot.enabled=true \
-    -Dmaven.compiler.target=25 \
-    -Dmaven.compiler.source=25 \
-    -Djava.version=25 \
-    clean native:compile -Pnative -X
+	mvn \
+	-Djava.version=25 \
+	-Dmaven.compiler.target=25 \
+	-Dmaven.compiler.source=25 \
+	-Dspring.aot.enabled=true \
+	clean native:compile -Pnative -X
     ```
 ##
 

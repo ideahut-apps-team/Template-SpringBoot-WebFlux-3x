@@ -7532,7 +7532,55 @@
       "parameterTypes" : [ ]
     } ]
   }, {
+    "type" : "com.sun.crypto.provider.DHParameters",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
     "type" : "com.sun.crypto.provider.GaloisCounterMode$AESGCM",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.HKDFKeyDerivation$HKDFSHA256",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ "javax.crypto.KDFParameters" ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.HmacCore$HmacSHA256",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.ML_KEM_Impls$K",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.ML_KEM_Impls$KF3",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.ML_KEM_Impls$KF5",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.ML_KEM_Impls$KPG3",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "com.sun.crypto.provider.TlsMasterSecretGenerator",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ ]
@@ -10732,9 +10780,6 @@
       "name" : "doubleToLongBits",
       "parameterTypes" : [ "double" ]
     }, {
-      "name" : "doubleToRawLongBits",
-      "parameterTypes" : [ "double" ]
-    }, {
       "name" : "doubleValue",
       "parameterTypes" : [ ]
     }, {
@@ -10767,9 +10812,6 @@
     }, {
       "name" : "isNaN",
       "parameterTypes" : [ "double" ]
-    }, {
-      "name" : "longBitsToDouble",
-      "parameterTypes" : [ "long" ]
     }, {
       "name" : "longValue",
       "parameterTypes" : [ ]
@@ -10922,9 +10964,6 @@
       "name" : "floatToIntBits",
       "parameterTypes" : [ "float" ]
     }, {
-      "name" : "floatToRawIntBits",
-      "parameterTypes" : [ "float" ]
-    }, {
       "name" : "floatValue",
       "parameterTypes" : [ ]
     }, {
@@ -10933,9 +10972,6 @@
     }, {
       "name" : "hashCode",
       "parameterTypes" : [ "float" ]
-    }, {
-      "name" : "intBitsToFloat",
-      "parameterTypes" : [ "int" ]
     }, {
       "name" : "intValue",
       "parameterTypes" : [ ]
@@ -11791,9 +11827,6 @@
       "name" : "indexOf",
       "parameterTypes" : [ "java.lang.String", "int", "int" ]
     }, {
-      "name" : "intern",
-      "parameterTypes" : [ ]
-    }, {
       "name" : "isBlank",
       "parameterTypes" : [ ]
     }, {
@@ -12361,9 +12394,6 @@
       "name" : "checkAccess",
       "parameterTypes" : [ ]
     }, {
-      "name" : "currentThread",
-      "parameterTypes" : [ ]
-    }, {
       "name" : "dumpStack",
       "parameterTypes" : [ ]
     }, {
@@ -12399,9 +12429,6 @@
     }, {
       "name" : "getUncaughtExceptionHandler",
       "parameterTypes" : [ ]
-    }, {
-      "name" : "holdsLock",
-      "parameterTypes" : [ "java.lang.Object" ]
     }, {
       "name" : "interrupt",
       "parameterTypes" : [ ]
@@ -13182,6 +13209,10 @@
     "type" : "java.security.SecureClassLoader"
   }, {
     "type" : "java.security.interfaces.EdECKey"
+  }, {
+    "type" : "java.security.interfaces.RSAPrivateKey"
+  }, {
+    "type" : "java.security.interfaces.RSAPublicKey"
   }, {
     "type" : "java.security.interfaces.XECKey"
   }, {
@@ -16259,15 +16290,9 @@
       "parameterTypes" : [ "java.util.concurrent.ScheduledExecutorService" ]
     } ]
   }, {
-    "type" : "java.util.concurrent.Executors$RunnableAdapter"
-  }, {
     "type" : "java.util.concurrent.Future"
   }, {
-    "type" : "java.util.concurrent.FutureTask"
-  }, {
     "type" : "java.util.concurrent.RejectedExecutionHandler"
-  }, {
-    "type" : "java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask"
   }, {
     "type" : "java.util.concurrent.ThreadFactory",
     "methods" : [ {
@@ -19233,10 +19258,6 @@
       "name" : "setType",
       "parameterTypes" : [ "net.ideahut.springboot.entity.EntityIdType" ]
     } ]
-  }, {
-    "type" : "net.ideahut.springboot.admin.HelperAdmin"
-  }, {
-    "type" : "net.ideahut.springboot.admin.HelperCentral"
   }, {
     "type" : "net.ideahut.springboot.admin.HelperRole$InAdminRole",
     "methods" : [ {
@@ -31647,6 +31668,9 @@
       "name" : "getEntityClass",
       "parameterTypes" : [ ]
     }, {
+      "name" : "getEntityCreator",
+      "parameterTypes" : [ ]
+    }, {
       "name" : "getEntityInfo",
       "parameterTypes" : [ "net.ideahut.springboot.entity.TrxManagerInfo", "java.lang.Class" ]
     }, {
@@ -32416,11 +32440,17 @@
     }, {
       "name" : "entityInfo"
     }, {
+      "name" : "fieldAccessor"
+    }, {
+      "name" : "hasEntityCreator"
+    }, {
       "name" : "hibernateType"
     }, {
       "name" : "joinColumns"
     }, {
       "name" : "nativeDefinition"
+    }, {
+      "name" : "nullValue"
     }, {
       "name" : "params"
     } ],
@@ -32461,6 +32491,9 @@
       "name" : "getField",
       "parameterTypes" : [ ]
     }, {
+      "name" : "getFieldAccessor",
+      "parameterTypes" : [ ]
+    }, {
       "name" : "getFieldInfo",
       "parameterTypes" : [ "net.ideahut.springboot.entity.EntityInfo", "java.lang.String" ]
     }, {
@@ -32489,6 +32522,9 @@
       "parameterTypes" : [ ]
     }, {
       "name" : "getNativeDefinition",
+      "parameterTypes" : [ ]
+    }, {
+      "name" : "getNullValue",
       "parameterTypes" : [ ]
     }, {
       "name" : "getNullable",
@@ -32717,8 +32753,6 @@
   }, {
     "type" : "net.ideahut.springboot.entity.InternalClass$FieldParams",
     "fields" : [ {
-      "name" : "accessor"
-    }, {
       "name" : "collectionGenericType"
     }, {
       "name" : "column"
@@ -32728,6 +32762,8 @@
       "name" : "embedded"
     }, {
       "name" : "enumType"
+    }, {
+      "name" : "field"
     }, {
       "name" : "format"
     }, {
@@ -32740,8 +32776,6 @@
       "name" : "lazyObject"
     }, {
       "name" : "length"
-    }, {
-      "name" : "nullValue"
     }, {
       "name" : "nullable"
     }, {
@@ -34452,13 +34486,7 @@
     }, {
       "name" : "FALSE"
     }, {
-      "name" : "MAJOR_JAVA_VERSION"
-    }, {
       "name" : "TRUE"
-    }, {
-      "name" : "getAppClassLoader"
-    }, {
-      "name" : "getPlatformClassLoader"
     } ],
     "methods" : [ {
       "name" : "<init>",
@@ -48836,12 +48864,6 @@
       "parameterTypes" : [ "org.springframework.beans.factory.BeanFactory" ]
     } ]
   }, {
-    "type" : "net.ideahut.springboot.template.app.AppProperties$$SpringCGLIB$$1",
-    "methods" : [ {
-      "name" : "CGLIB$SET_STATIC_CALLBACKS",
-      "parameterTypes" : [ "org.springframework.cglib.proxy.Callback[]" ]
-    } ]
-  }, {
     "type" : "net.ideahut.springboot.template.app.AppProperties$Redis",
     "fields" : [ {
       "name" : "access"
@@ -55396,6 +55418,16 @@
   }, {
     "type" : "org.apache.commons.dbcp2.BasicDataSource"
   }, {
+    "type" : "org.apache.commons.logging.LogFactory"
+  }, {
+    "type" : "org.apache.commons.logging.LogFactoryService"
+  }, {
+    "type" : "org.apache.commons.logging.impl.WeakHashtable",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
     "type" : "org.apache.commons.pool2.impl.DefaultEvictionPolicy",
     "methods" : [ {
       "name" : "<init>",
@@ -60882,6 +60914,18 @@
       "parameterTypes" : [ ]
     } ]
   }, {
+    "type" : "sun.security.provider.DSA$SHA224withDSA",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.provider.DSA$SHA256withDSA",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
     "type" : "sun.security.provider.MD5",
     "methods" : [ {
       "name" : "<init>",
@@ -60906,7 +60950,37 @@
       "parameterTypes" : [ ]
     } ]
   }, {
+    "type" : "sun.security.provider.SHA2$SHA224",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
     "type" : "sun.security.provider.SHA2$SHA256",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.provider.SHA3$SHA256",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.provider.SHA3$SHA512",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.provider.SHA5$SHA384",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.provider.SHA5$SHA512",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ ]
@@ -60918,7 +60992,43 @@
       "parameterTypes" : [ ]
     } ]
   }, {
+    "type" : "sun.security.provider.certpath.PKIXCertPathValidator",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.rsa.PSSParameters",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
     "type" : "sun.security.rsa.RSAKeyFactory$Legacy",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.rsa.RSAPSSSignature",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.rsa.RSASignature$SHA224withRSA",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.rsa.RSASignature$SHA256withRSA",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ ]
+    } ]
+  }, {
+    "type" : "sun.security.ssl.DHasKEM",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ ]
@@ -60961,6 +61071,12 @@
     } ]
   }, {
     "type" : "sun.security.x509.CertificatePoliciesExtension",
+    "methods" : [ {
+      "name" : "<init>",
+      "parameterTypes" : [ "java.lang.Boolean", "java.lang.Object" ]
+    } ]
+  }, {
+    "type" : "sun.security.x509.ExtendedKeyUsageExtension",
     "methods" : [ {
       "name" : "<init>",
       "parameterTypes" : [ "java.lang.Boolean", "java.lang.Object" ]
@@ -61268,6 +61384,8 @@
   }, {
     "glob" : "META-INF/services/javax.xml.stream.XMLOutputFactory"
   }, {
+    "glob" : "META-INF/services/org.apache.commons.logging.LogFactory"
+  }, {
     "glob" : "META-INF/services/org.hibernate.boot.model.FunctionContributor"
   }, {
     "glob" : "META-INF/services/org.hibernate.boot.model.TypeContributor"
@@ -61343,6 +61461,8 @@
     "glob" : "com/mysql/cj/LocalizedErrorMessages_en.properties"
   }, {
     "glob" : "com/mysql/cj/LocalizedErrorMessages_en_ID.properties"
+  }, {
+    "glob" : "commons-logging.properties"
   }, {
     "glob" : "config/application-mysql.properties"
   }, {
