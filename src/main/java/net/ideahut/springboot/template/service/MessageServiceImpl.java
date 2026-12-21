@@ -242,7 +242,7 @@ class MessageServiceImpl implements MessageService, BeanReload, BeanConfigure {
 		if (size != null && size > 0) {
 			List<byte[]> bkeys = redisCommand.listLeftPop(key, ObjectHelper.useOrDefault(size, 0L));
 			if (bkeys != null && !bkeys.isEmpty()) {
-				List<String> skeys = bkeys.stream().map(StringHelper::toString).toList();
+				List<String> skeys = ObjectHelper.collectList(bkeys.stream().map(StringHelper::toString));
 				redisCommand.keyDelete(skeys);
 			}
 		}

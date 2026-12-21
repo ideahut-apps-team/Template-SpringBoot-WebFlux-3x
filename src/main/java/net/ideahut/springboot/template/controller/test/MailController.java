@@ -16,6 +16,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.ideahut.springboot.annotation.Public;
 import net.ideahut.springboot.helper.ErrorHelper;
+import net.ideahut.springboot.helper.ObjectHelper;
 import net.ideahut.springboot.helper.StringHelper;
 import net.ideahut.springboot.helper.WebFluxHelper;
 import net.ideahut.springboot.mail.MailHandler;
@@ -83,27 +84,30 @@ class MailController {
 			mail.setFrom(toInternetAddress(form.getFrom(), form.getFrom()));
 		}
 		if (form.getTo() != null && !form.getTo().isEmpty()) {
-			List<InternetAddress> lto = form.getTo()
-			.stream()
-			.filter(email -> !StringHelper.isBlank(email))
-			.map(email -> toInternetAddress(email, email))
-			.toList();
+			List<InternetAddress> lto = ObjectHelper.collectList(
+				form.getTo()
+				.stream()
+				.filter(email -> !StringHelper.isBlank(email))
+				.map(email -> toInternetAddress(email, email))
+			);
 			mail.setTo(lto.toArray(new InternetAddress[0]));
 		}
 		if (form.getCc() != null && !form.getCc().isEmpty()) {
-			List<InternetAddress> lcc = form.getCc()
-			.stream()
-			.filter(email -> !StringHelper.isBlank(email))
-			.map(email -> toInternetAddress(email, email))
-			.toList();
+			List<InternetAddress> lcc = ObjectHelper.collectList(
+				form.getCc()
+				.stream()
+				.filter(email -> !StringHelper.isBlank(email))
+				.map(email -> toInternetAddress(email, email))
+			);
 			mail.setCc(lcc.toArray(new InternetAddress[0]));
 		}
 		if (form.getBcc() != null && !form.getBcc().isEmpty()) {
-			List<InternetAddress> lbcc = form.getBcc()
-			.stream()
-			.filter(email -> !StringHelper.isBlank(email))
-			.map(email -> toInternetAddress(email, email))
-			.toList();
+			List<InternetAddress> lbcc = ObjectHelper.collectList(
+				form.getBcc()
+				.stream()
+				.filter(email -> !StringHelper.isBlank(email))
+				.map(email -> toInternetAddress(email, email))
+			);
 			mail.setBcc(lbcc.toArray(new InternetAddress[0]));
 		}
 		return mail;

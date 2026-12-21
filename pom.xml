@@ -36,7 +36,7 @@
         <version.commons-io>2.21.0</version.commons-io>
         <version.fory>1.7.8</version.fory>
         <version.hessian>4.0.66</version.hessian>
-        <version.ideahut>26.12.12</version.ideahut>
+        <version.ideahut>26.12.26</version.ideahut>
         <version.jakarta.mail>2.0.2</version.jakarta.mail>
         <version.jasperreports>6.21.5</version.jasperreports>
         <version.jbcrypt>0.4</version.jbcrypt>
