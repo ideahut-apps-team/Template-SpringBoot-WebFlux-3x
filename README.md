@@ -29,7 +29,7 @@
     pom-3.5x.1.xml
     ```
 * Pastikan artifact yang digunakan sesuai dengan versi Spring Boot (lihat tabel artifact di atas).
-* Edit file __pom.xml__ dengan mengubah versi __'spring-boot-starter-parent'__ sesuai dengan versi yang diinginkan.
+* Edit file __pom.xml__ dengan mengubah __'spring-boot-starter-parent'__ sesuai dengan versi yang diinginkan.
     ```xml
     <parent>
 		<groupId>org.springframework.boot</groupId>

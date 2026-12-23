@@ -16290,9 +16290,15 @@
       "parameterTypes" : [ "java.util.concurrent.ScheduledExecutorService" ]
     } ]
   }, {
+    "type" : "java.util.concurrent.Executors$RunnableAdapter"
+  }, {
     "type" : "java.util.concurrent.Future"
   }, {
+    "type" : "java.util.concurrent.FutureTask"
+  }, {
     "type" : "java.util.concurrent.RejectedExecutionHandler"
+  }, {
+    "type" : "java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask"
   }, {
     "type" : "java.util.concurrent.ThreadFactory",
     "methods" : [ {
@@ -19258,6 +19264,8 @@
       "name" : "setType",
       "parameterTypes" : [ "net.ideahut.springboot.entity.EntityIdType" ]
     } ]
+  }, {
+    "type" : "net.ideahut.springboot.admin.HelperAdmin"
   }, {
     "type" : "net.ideahut.springboot.admin.HelperRole$InAdminRole",
     "methods" : [ {
@@ -35672,9 +35680,9 @@
   }, {
     "type" : "net.ideahut.springboot.invoker.ConstructorInvokerImpl",
     "fields" : [ {
-      "name" : "constructor"
+      "name" : "bridgeConstructor"
     }, {
-      "name" : "functionConstructor"
+      "name" : "constructor"
     }, {
       "name" : "handleConstructor"
     }, {
@@ -35774,9 +35782,11 @@
   }, {
     "type" : "net.ideahut.springboot.invoker.FieldInvokerImpl",
     "fields" : [ {
-      "name" : "field"
+      "name" : "bridgeGetter"
     }, {
-      "name" : "functionField"
+      "name" : "bridgeSetter"
+    }, {
+      "name" : "field"
     }, {
       "name" : "handleGetter"
     }, {
@@ -35822,100 +35832,6 @@
       "parameterTypes" : [ "net.ideahut.springboot.invoker.InvokerType", "java.lang.reflect.Field", "boolean" ]
     } ]
   }, {
-    "type" : "net.ideahut.springboot.invoker.InvokerHelper",
-    "fields" : [ {
-      "name" : "HANDLE_PARAM"
-    }, {
-      "name" : "INVOKER_TYPE_CONSTRUCTOR"
-    }, {
-      "name" : "INVOKER_TYPE_DEFAULT"
-    }, {
-      "name" : "INVOKER_TYPE_FIELD"
-    }, {
-      "name" : "INVOKER_TYPE_METHOD"
-    }, {
-      "name" : "LAMBDA_PARAM"
-    }, {
-      "name" : "MT_CALL_SITE_CONSTRUCTOR"
-    }, {
-      "name" : "MT_CALL_SITE_METHOD"
-    }, {
-      "name" : "MT_CONSTRUCTOR"
-    }, {
-      "name" : "MT_DISPATCH_CONSTRUCTOR"
-    }, {
-      "name" : "MT_DISPATCH_METHOD"
-    }, {
-      "name" : "MT_GETTER"
-    }, {
-      "name" : "MT_METHOD"
-    }, {
-      "name" : "MT_SETTER"
-    }, {
-      "name" : "REFLECT_PARAM"
-    }, {
-      "name" : "constructorInvokerType"
-    }, {
-      "name" : "fieldInvokerType"
-    }, {
-      "name" : "methodInvokerType"
-    } ],
-    "methods" : [ {
-      "name" : "<init>",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "constructorInvokerType",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "dispatchConstructor",
-      "parameterTypes" : [ "java.lang.invoke.MethodHandle", "java.lang.Object[]" ]
-    }, {
-      "name" : "dispatchMethod",
-      "parameterTypes" : [ "java.lang.invoke.MethodHandle", "java.lang.Object", "java.lang.Object[]" ]
-    }, {
-      "name" : "fieldInvokerType",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "getInvokerType",
-      "parameterTypes" : [ "java.lang.String" ]
-    }, {
-      "name" : "methodInvokerType",
-      "parameterTypes" : [ ]
-    } ]
-  }, {
-    "type" : "net.ideahut.springboot.invoker.InvokerParam",
-    "methods" : [ {
-      "name" : "functionConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleGetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleSetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerMethod",
-      "parameterTypes" : [ ]
-    } ]
-  }, {
     "type" : "net.ideahut.springboot.invoker.InvokerType",
     "fields" : [ {
       "name" : "$VALUES"
@@ -35926,7 +35842,7 @@
     }, {
       "name" : "REFLECT"
     }, {
-      "name" : "param"
+      "name" : "invokerParam"
     } ],
     "methods" : [ {
       "name" : "$values",
@@ -35935,34 +35851,7 @@
       "name" : "<init>",
       "parameterTypes" : [ "java.lang.String", "int", "net.ideahut.springboot.invoker.InvokerParam" ]
     }, {
-      "name" : "functionConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleGetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleSetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerMethod",
+      "name" : "getInvokerParam",
       "parameterTypes" : [ ]
     }, {
       "name" : "valueOf",
@@ -36019,7 +35908,7 @@
   }, {
     "type" : "net.ideahut.springboot.invoker.MethodInvokerImpl",
     "fields" : [ {
-      "name" : "functionMethod"
+      "name" : "bridgeMethod"
     }, {
       "name" : "handleMethod"
     }, {
